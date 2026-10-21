@@ -41,7 +41,9 @@
       // "security_config": {},
 
       // Which agent handles this task
-      "agent": "job_market_researcher"
+      "agent": "job_market_researcher",
+
+      "output_file": "output/agent1_output.md"
 
       // "tools": [],
       // "human_input": false,
@@ -82,7 +84,9 @@
       // "security_config": {},
 
       // Which agent handles this task
-      "agent": "career_report_writer"
+      "agent": "career_report_writer",
+
+      "output_file": "output/agent2_output.md"
 
       // "tools": [],
       // "human_input": false,
