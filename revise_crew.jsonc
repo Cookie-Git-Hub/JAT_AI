@@ -1,0 +1,31 @@
+{
+  // The Career Advisor fixes the issues, the Reviewer checks again.
+  "name": "JAT_AI_revision",
+  "agents": ["career_advisor", "quality_reviewer"],
+
+  "tasks": [
+    {
+      "name": "revise_report",
+      "description": "The reviewer found factual errors in your report. Fix ALL of the errors below and return the complete corrected report in Polish with the same headings and chart links. Call read_market_stats if you need to check a number. Do not change parts that were not criticised.\n\nERRORS FOUND BY THE REVIEWER:\n{issues}\n\nCURRENT REPORT:\n{report}",
+      "expected_output": "The complete corrected markdown report in Polish.",
+      "agent": "career_advisor",
+      "guardrail": {"python": "job_market.quality.report_structure"},
+      "guardrail_max_retries": 2,
+      "output_file": "output/report.md"
+    },
+    {
+      "name": "review_report",
+      "description": "Call read_market_stats once. Fact-check the corrected report from the previous task against the returned sources (statistics, data-quality report, skill gap). Create an issue ONLY for a real error of one of these kinds: number (a figure in the report differs from the source or has no source; rounding and simple derived counts such as 15 of 15 are fine), contract_mixing (B2B and UoP compared as the same measure), small_group (a group marked insufficient data presented as a finding), contradiction (a recommendation that contradicts the data). For every issue quote the exact text from the report in report_says and the correct value from the sources in source_says (or not found), and set blocking to true only if the report is factually wrong. Never create an issue for something that is correct, for wording, style or completeness, or for practical career advice in Rekomendacje. Headings are checked by code, do not check them. If the report has no errors, return an empty issues list. Give a quality score from 1 to 10.",
+      "expected_output": "A list of issues (empty if the report has no errors), each with location, report_says, source_says, category and blocking, plus a quality score from 1 to 10.",
+      "agent": "quality_reviewer",
+      "context": ["revise_report"],
+      "output_pydantic": {"python": "job_market.quality.ReviewResult"},
+      "output_file": "output/review.json"
+    }
+  ],
+
+  "process": "sequential",
+  "verbose": true,
+  "memory": false,
+  "inputs": {}
+}

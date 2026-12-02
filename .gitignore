@@ -1,5 +1,12 @@
 .env
 __pycache__/
 .DS_Store
-report.md
 .crewai/
+.venv/
+.pytest_cache/
+
+output/*
+!output/stage1_5/
+
+# real job postings: the texts belong to the employers
+data/postings_manual.md

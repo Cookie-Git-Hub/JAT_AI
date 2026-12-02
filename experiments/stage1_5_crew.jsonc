@@ -1,0 +1,143 @@
+{
+  // Display name for this crew
+  "name": "JAT_AI",
+
+  // Agents to include — each must have a matching agents/<name>.jsonc file
+  "agents": ["job_market_researcher", "career_report_writer"],
+
+  // Task definitions — executed in order for sequential process
+  "tasks": [
+    {
+      // Task identifier
+      "name": "identify_the_10_most_task",
+
+      // What the task should accomplish
+      // Use {placeholder} inputs here; crewai run prompts for missing values
+      "description": "Read the file data/postings_manual.md using the file read tool. It contains 12 job postings, each starting with '=== POSTING N ==='. Use ONLY this file, not general knowledge. For every posting mark 1 if it mentions the item and 0 if not, for these columns: SQL, Excel, Power BI, Python, Tableau, English, B2B, UoP, Salary given. Counting rules: 1) Count skills only in the Requirements and Nice to have sections; ignore the title, Tech lists and Languages fields. 2) A skill counts once per posting. 3) SQL dialects and databases mentioned with SQL (Oracle SQL, MSSQL, PostgreSQL, T-SQL) count as SQL; a warehouse name alone such as BigQuery without the word SQL does not. 4) MS Excel and Excel count as Excel. 5) Power BI and Tableau count only when named; generic BI tools count as 0. 6) Python/R counts as Python = 1; 'any programming language' counts as 0. 7) English or angielski at any level counts as English; generic communication skills count as 0. 8) B2B and UoP are taken from the Contract field; UZ is not UoP. 9) Salary given = at least one salary (UoP or B2B) is specified.",
+
+      // Clear definition of what the output should look like
+      "expected_output": "Only a markdown table with the header | # | SQL | Excel | Power BI | Python | Tableau | English | B2B | UoP | Salary given |, one row per posting from 1 to 12 with values 1 or 0, and a final Total row with the sum of each column. No other text.",
+
+      // Optional task guardrail(s) validate output before completion
+      // Use "guardrail" for one rule or "guardrails" for many
+      // Failed guardrails retry up to guardrail_max_retries times
+      // "guardrail": "Every factual claim needs context support.",
+      // "guardrails": [
+      //   "Every factual claim must be supported by context.",
+      //   "The answer must match the expected output format."
+      // ],
+      // "guardrail_max_retries": 2,
+
+      // Advanced task options:
+      // Docs: https://docs.crewai.com/concepts/tasks
+      // "type": "ConditionalTask",
+      // "condition": { "python": "my_project.conditions.should_run" },
+      // "output_json": { "python": "my_project.models.ReportOutput" },
+      // "output_pydantic": null,
+      // "response_model": null,
+      // "converter_cls": { "python": "my_project.converters.CustomConverter" },
+      // "markdown": false,
+      // "input_files": { "brief": "data/brief.txt" },
+      // "security_config": {},
+
+      // Which agent handles this task
+      "agent": "job_market_researcher",
+
+      "output_file": "output/agent1_output.md"
+
+      // "tools": [],
+      // "human_input": false,
+      // "async_execution": false
+    }
+,
+    {
+      // Task identifier
+      "name": "using_the_research_results_task",
+
+      // What the task should accomplish
+      // Use {placeholder} inputs here; crewai run prompts for missing values
+      "description": "Using the research results, write a short career report for a beginner who wants to become a {job_title} in {location}. Include a summary, the key skills, and a prioritised learning plan of 4-5 steps.",
+
+      // Clear definition of what the output should look like
+      "expected_output": "A markdown report with the sections Summary, Key skills, and Learning plan, no longer than 400 words.",
+
+      // Optional task guardrail(s) validate output before completion
+      // Use "guardrail" for one rule or "guardrails" for many
+      // Failed guardrails retry up to guardrail_max_retries times
+      // "guardrail": "Every factual claim needs context support.",
+      // "guardrails": [
+      //   "Every factual claim must be supported by context.",
+      //   "The answer must match the expected output format."
+      // ],
+      // "guardrail_max_retries": 2,
+
+      // Advanced task options:
+      // Docs: https://docs.crewai.com/concepts/tasks
+      // "type": "ConditionalTask",
+      // "condition": { "python": "my_project.conditions.should_run" },
+      // "output_json": { "python": "my_project.models.ReportOutput" },
+      // "output_pydantic": null,
+      // "response_model": null,
+      // "converter_cls": { "python": "my_project.converters.CustomConverter" },
+      // "markdown": false,
+      // "input_files": { "brief": "data/brief.txt" },
+      // "security_config": {},
+
+      // Which agent handles this task
+      "agent": "career_report_writer",
+
+      "output_file": "output/agent2_output.md"
+
+      // "tools": [],
+      // "human_input": false,
+      // "async_execution": false
+    }
+
+  ],
+
+  // Execution process
+  // "sequential" — tasks run in order, each receiving prior task outputs
+  // "hierarchical" — a manager agent delegates tasks (requires manager_llm)
+  "process": "sequential",
+
+  // Enable verbose logging during execution
+  "verbose": true,
+
+  // Enable crew memory — persists context and learnings across tasks
+  "memory": false,
+
+  // Automatically plan the execution strategy before running tasks
+  // "planning": false,
+
+  // LLM for the planning step (used when planning is true)
+  // "planning_llm": "openai/gpt-4o",
+
+  // LLM for the manager agent (required when process is "hierarchical")
+  // "manager_llm": "openai/gpt-4o",
+
+  // Crew-level LLM fields also accept object form for custom endpoints
+  // "chat_llm": {"model": "llama3", "provider": "ollama", "base_url": "http://localhost:11434"},
+
+  // Advanced crew options:
+  // Docs: https://docs.crewai.com/concepts/crews
+  // For hierarchical crews, manager_agent can reference an agents/<name>.jsonc file
+  // that is not included in the "agents" list.
+  // "manager_agent": "job_market_researcher",
+  // "before_kickoff_callbacks": [{"python": "my_project.callbacks.before_kickoff"}],
+  // "after_kickoff_callbacks": [{"python": "my_project.callbacks.after_kickoff"}],
+  // "function_calling_llm": "openai/gpt-4o-mini",
+  // "max_rpm": null,
+  // "cache": true,
+  // "knowledge_sources": [],
+  // "embedder": {},
+  // "output_log_file": "crew.log",
+  // "stream": false,
+  // "tracing": false,
+  // "security_config": {},
+
+  // Optional runtime input defaults.
+  // Use {placeholder} in agent or task text, for example:
+  // "description": "Research {topic} and write a brief"
+  // `crewai run` prompts for any placeholders missing from this object.
+  "inputs": {}
+}
